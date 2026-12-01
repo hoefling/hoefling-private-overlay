@@ -18,3 +18,8 @@ packages:
     datasource: github-releases
     depName: gravitl/netclient
     version: 1.8.0
+
+  - atom: app-containers/crane
+    datasource: github-releases
+    depName: google/go-containerregistry
+    version: 0.22.1
