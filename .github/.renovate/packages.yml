@@ -23,3 +23,8 @@ packages:
     datasource: github-releases
     depName: google/go-containerregistry
     version: 0.22.1
+
+  - atom: app-admin/helm-docs
+    datasource: github-releases
+    depName: norwoodj/helm-docs
+    version: 1.15.1
