@@ -27,4 +27,4 @@ packages:
   - atom: app-admin/helm-docs
     datasource: github-releases
     depName: norwoodj/helm-docs
-    version: 1.15.1
+    version: 1.16.1
