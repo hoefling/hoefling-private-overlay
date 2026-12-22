@@ -1,0 +1,7 @@
+[Unit]
+Description=Open the NetBird login page when needed
+BindsTo=netbird.service
+After=netbird.service
+
+[Service]
+ExecStart=/usr/libexec/netbird-rootless/netbird-login

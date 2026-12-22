@@ -1,0 +1,17 @@
+[Unit]
+Description=NetBird client (rootless)
+ConditionPathExists=%h/.config/netbird-rootless/netbird.env
+
+[Container]
+ContainerName=netbird
+Image=docker.io/netbirdio/netbird:@PV@
+AddDevice=/dev/net/tun
+AddCapability=NET_ADMIN NET_RAW
+NoNewPrivileges=true
+Volume=netbird-client:/var/lib/netbird
+EnvironmentFile=%h/.config/netbird-rootless/netbird.env
+Environment=NB_WG_KERNEL_DISABLED=true
+
+[Service]
+Restart=always
+RestartSec=10

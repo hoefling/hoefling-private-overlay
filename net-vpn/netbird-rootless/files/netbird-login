@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# Opens the NetBird login page when the container asks for one.
+set -u
+url=$(sed -n "s/^NB_MANAGEMENT_URL=//p" "$HOME/.config/netbird-rootless/netbird.env")
+host=${url#*://}; host=${host%%[:/]*}
+[[ -n $host ]] || { echo "NB_MANAGEMENT_URL is not set" >&2; exit 1; }
+url_re="https://${host//./\\.}(:[0-9]+)?/[A-Za-z0-9/_.-]*\?user_code=[A-Za-z0-9-]+"
+opened=
+last_check=$SECONDS
+
+notify() { notify-send -a NetBird "NetBird" "$1" 2>/dev/null || true; }
+
+while :; do
+  if IFS= read -r -t 10 line; then
+    if [[ -z $opened && $line =~ $url_re ]]; then
+      opened=1
+      notify "Login needed, opening your browser."
+      # own scope, so the browser survives when this service stops
+      systemd-run --user --scope --collect --quiet \
+        xdg-open "${BASH_REMATCH[0]}" </dev/null >/dev/null 2>&1 &
+    elif [[ -n $opened && $line == *"user authorization confirmed"* ]]; then
+      notify "Login accepted, connecting."
+    elif [[ -n $opened && $line == *"Error: daemon up failed"* ]]; then
+      # don't open a new tab every 5 minutes while nobody is there
+      notify "Login failed or timed out. Switch the VPN on again to retry."
+      nmcli connection down nb-work >/dev/null 2>&1 || true
+      systemctl --user --no-block stop netbird.service
+      exit 0
+    fi
+  elif (( $? <= 128 )); then
+    exit 0    # log ended: the container is gone
+  fi
+
+  # A login can also expire while connected; that prints no URL by itself.
+  if (( SECONDS - last_check >= 60 )); then
+    last_check=$SECONDS
+    if podman exec netbird netbird status 2>/dev/null </dev/null |
+        grep -qE '^Daemon status: (NeedsLogin|SessionExpired)' &&
+        ! podman logs --since 6m netbird 2>&1 | grep -q 'user_code='; then
+      systemctl --user --no-block restart netbird.service
+      exit 0
+    fi
+  fi
+done < <(exec podman logs -f netbird 2>&1)

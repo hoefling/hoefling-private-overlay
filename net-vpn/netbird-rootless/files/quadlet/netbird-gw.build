@@ -1,0 +1,7 @@
+[Unit]
+Description=Build the NetBird gateway image
+
+[Build]
+ImageTag=localhost/netbird-gw:latest
+File=/usr/share/netbird-rootless/gateway/Containerfile
+SetWorkingDirectory=file

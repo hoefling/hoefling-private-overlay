@@ -1,0 +1,15 @@
+[Unit]
+Description=SOCKS5 proxy into NetBird
+BindsTo=netbird.service
+After=netbird.service
+
+[Container]
+ContainerName=netbird-socks
+Image=netbird-socks.build
+Network=container:netbird
+NoNewPrivileges=true
+RunInit=true
+
+[Service]
+Restart=on-failure
+RestartSec=5

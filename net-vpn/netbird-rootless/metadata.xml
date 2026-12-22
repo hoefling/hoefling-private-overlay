@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<!-- maintainer-needed -->
+	<use>
+		<flag name="gateway">Let NetworkManager switch the VPN on and off through a local WireGuard tunnel, without proxies</flag>
+		<flag name="login">Open the NetBird login page in the browser when a login is needed</flag>
+		<flag name="socks">Provide an unauthenticated SOCKS5 proxy into the VPN on 127.0.0.1:1080</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">netbirdio/netbird</remote-id>
+	</upstream>
+</pkgmetadata>

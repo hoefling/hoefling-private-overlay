@@ -1,0 +1,7 @@
+[Unit]
+Description=Build the NetBird SOCKS5 proxy image
+
+[Build]
+ImageTag=localhost/netbird-socks:latest
+File=/usr/share/netbird-rootless/socks/Containerfile
+SetWorkingDirectory=file
