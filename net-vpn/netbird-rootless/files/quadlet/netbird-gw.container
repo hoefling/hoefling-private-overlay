@@ -1,0 +1,19 @@
+[Unit]
+Description=WireGuard gateway into NetBird
+BindsTo=netbird.service
+After=netbird.service
+ConditionPathExists=%h/.config/netbird-rootless/gateway.env
+
+[Container]
+ContainerName=netbird-gw
+Image=netbird-gw.build
+Network=container:netbird
+AddCapability=NET_ADMIN
+NoNewPrivileges=true
+RunInit=true
+Secret=nb-gw-key
+EnvironmentFile=%h/.config/netbird-rootless/gateway.env
+
+[Service]
+Restart=on-failure
+RestartSec=5

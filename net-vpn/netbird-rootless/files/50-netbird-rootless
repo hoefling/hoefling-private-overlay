@@ -1,0 +1,16 @@
+#!/bin/sh
+# Start/stop the owner's rootless NetBird together with the nb-work connection.
+[ "${CONNECTION_ID:-}" = "nb-work" ] || exit 0
+case "${2:-}" in
+	up) action=start ;;
+	down) action=stop ;;
+	*) exit 0 ;;
+esac
+# "netbird-rootless connect" restricts the connection to one user: user:NAME
+owner=$(nmcli -e no -g connection.permissions connection show uuid "$CONNECTION_UUID") || exit 0
+owner=${owner#user:}
+owner=${owner%%[,:]*}
+case "$owner" in
+	''|root|-*|*[!A-Za-z0-9._-]*) exit 0 ;;
+esac
+exec systemctl --user -M "$owner@" --no-block "$action" netbird.service

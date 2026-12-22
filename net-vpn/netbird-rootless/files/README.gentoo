@@ -1,0 +1,23 @@
+Set up as your normal user, not as root:
+
+  netbird-rootless setup --url https://vpn.example.com
+  systemctl --user start netbird       # opens the login page (USE=login)
+  netbird-rootless connect --domain example.com   # USE=gateway
+
+Then switch "nb-work" on and off in NetworkManager. The first start needs
+network access to pull and build the container images. Run "connect" again
+when your company adds networks.
+
+After every upgrade:
+
+  systemctl --user daemon-reload
+
+The new version is used from the next start on.
+
+Settings: ~/.config/netbird-rootless/netbird.env
+Overrides: ~/.config/containers/systemd/netbird.container.d/*.conf
+
+To start NetBird at login without NetworkManager, add an override with:
+
+  [Install]
+  WantedBy=default.target

@@ -1,0 +1,4 @@
+FROM docker.io/library/alpine:3.25
+RUN apk add --no-cache wireguard-tools iproute2 nftables
+COPY gw.sh /gw.sh
+ENTRYPOINT ["/bin/sh", "/gw.sh"]

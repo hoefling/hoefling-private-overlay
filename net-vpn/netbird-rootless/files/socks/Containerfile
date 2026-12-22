@@ -1,0 +1,11 @@
+FROM docker.io/library/alpine:3.25 AS build
+# microsocks 1.0.5
+ARG COMMIT=98421a21c4adc4c77c0cf3a5d650cc28ad3e0107
+RUN apk add --no-cache build-base
+RUN wget -qO- "https://github.com/rofl0r/microsocks/archive/${COMMIT}.tar.gz" | tar xz -C /tmp
+RUN make -C "/tmp/microsocks-${COMMIT}" && mv "/tmp/microsocks-${COMMIT}/microsocks" /tmp/microsocks
+
+FROM docker.io/library/alpine:3.25
+COPY --from=build /tmp/microsocks /usr/local/bin/microsocks
+USER nobody
+ENTRYPOINT ["/usr/local/bin/microsocks", "-i", "0.0.0.0", "-p", "1080"]
