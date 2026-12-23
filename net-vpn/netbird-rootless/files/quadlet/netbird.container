@@ -4,7 +4,7 @@ ConditionPathExists=%h/.config/netbird-rootless/netbird.env
 
 [Container]
 ContainerName=netbird
-Image=docker.io/netbirdio/netbird:@PV@
+Image=docker.io/netbirdio/netbird@sha256:51e03e12652d24976bdb6655fc5acb9434700d8db109a54d6cdd3c7d7ae217c2
 AddDevice=/dev/net/tun
 AddCapability=NET_ADMIN NET_RAW
 NoNewPrivileges=true
