@@ -14,11 +14,6 @@ packages:
     depName: postfinance/topf
     version: 0.7.0
 
-  - atom: net-vpn/netclient
-    datasource: github-releases
-    depName: gravitl/netclient
-    version: 1.8.0
-
   - atom: app-containers/crane
     datasource: github-releases
     depName: google/go-containerregistry
