@@ -5,6 +5,14 @@
     "config:recommended"
   ],
 
+  "packageRules": [
+    {
+      "description": "Quadlet templates: the ebuild fills in the image tag",
+      "matchFileNames": ["net-vpn/netbird-rootless/files/quadlet/**"],
+      "enabled": false
+    }
+  ],
+
   "customManagers": [
     {
       "customType": "jsonata",
