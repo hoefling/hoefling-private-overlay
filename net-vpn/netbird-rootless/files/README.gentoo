@@ -4,7 +4,7 @@ Set up as your normal user, not as root:
   systemctl --user start netbird       # opens the login page (USE=login)
   netbird-rootless connect --domain example.com   # USE=gateway
 
-Then switch "nb-work" on and off in NetworkManager. The first start needs
+Then switch "netqa" on and off in NetworkManager. The first start needs
 network access to pull and build the container images. Run "connect" again
 when your company adds networks.
 

@@ -4,7 +4,7 @@ set -euo pipefail
 
 conf=$HOME/.config/netbird-rootless
 gateway=/usr/share/netbird-rootless/gateway
-con=nb-work
+con=netqa
 tmp=
 trap '[[ -z $tmp ]] || rm -rf -- "$tmp"' EXIT
 
@@ -15,7 +15,7 @@ Usage:
   netbird-rootless setup --url URL [--hostname NAME]
       Write the configuration and create the keys (once per user).
   netbird-rootless connect --domain DOMAIN [--exclude NET] [--yes]
-      Create or update the NetworkManager connection "nb-work" from the
+      Create or update the NetworkManager connection "netqa" from the
       networks NetBird offers. NetBird must be running and logged in.
       --domain and --exclude can be repeated.
   netbird-rootless status
