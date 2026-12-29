@@ -1,6 +1,6 @@
 #!/bin/sh
-# Start/stop the owner's rootless NetBird together with the nb-work connection.
-[ "${CONNECTION_ID:-}" = "nb-work" ] || exit 0
+# Start/stop the owner's rootless NetBird together with the netqa connection.
+[ "${CONNECTION_ID:-}" = "netqa" ] || exit 0
 case "${2:-}" in
 	up) action=start ;;
 	down) action=stop ;;

@@ -23,7 +23,7 @@ while :; do
     elif [[ -n $opened && $line == *"Error: daemon up failed"* ]]; then
       # don't open a new tab every 5 minutes while nobody is there
       notify "Login failed or timed out. Switch the VPN on again to retry."
-      nmcli connection down nb-work >/dev/null 2>&1 || true
+      nmcli connection down netqa >/dev/null 2>&1 || true
       systemctl --user --no-block stop netbird.service
       exit 0
     fi

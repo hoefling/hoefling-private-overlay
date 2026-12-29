@@ -1,0 +1,13 @@
+BDEPEND=virtual/pkgconfig
+DEFINED_PHASES=compile install postinst setup
+DESCRIPTION=NetBird VPN client in a rootless Podman container
+EAPI=8
+HOMEPAGE=https://netbird.io/ https://github.com/netbirdio/netbird
+INHERIT=linux-info readme.gentoo-r1 systemd
+IUSE=+gateway +login socks
+KEYWORDS=~amd64
+LICENSE=MIT
+RDEPEND=>=app-containers/podman-6.0 >=sys-apps/systemd-258 gateway? ( net-misc/networkmanager[tools] net-vpn/wireguard-tools sys-apps/iproute2 ) login? ( x11-libs/libnotify x11-misc/xdg-utils )
+SLOT=0
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	linux-info	efd923656513c879204fec6638eadee5	eapi9-pipestatus	d2c134036ac31c3085aebc9147f572bd	readme.gentoo-r1	9ca94b2d607e7454ca6cfb44ab8ce327	systemd	a964c0cbe818b5729da1dbfcee5be861
+_md5_=9753fa6f33506d876f2f60391e293b0b
